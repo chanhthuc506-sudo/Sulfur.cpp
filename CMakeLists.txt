@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(sulfur C CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(glue STATIC ${ANDROID_NDK}/sources/android/native_app_glue/android_native_app_glue.c)
+add_library(sulfur SHARED main.cpp)
+target_include_directories(sulfur PRIVATE ${ANDROID_NDK}/sources/android/native_app_glue)
+target_link_options(sulfur PRIVATE -u ANativeActivity_onCreate)
+target_link_libraries(sulfur glue android EGL GLESv2 log)

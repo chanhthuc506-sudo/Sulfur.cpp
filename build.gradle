@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+    namespace 'com.sulfurgames.cpp'
+    compileSdk 34
+    defaultConfig { applicationId 'com.sulfurgames.cpp'; minSdk 24; targetSdk 34; versionCode 1; versionName '0.1' }
+    sourceSets { main { manifest.srcFile 'AndroidManifest.xml' } }
+    externalNativeBuild { cmake { path 'CMakeLists.txt' } }
+}
